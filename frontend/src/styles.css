@@ -1,0 +1,1241 @@
+/* =====================================================
+   GLOBAL
+===================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+
+    margin: 0;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f7f8fc,
+            #eef1f8
+        );
+
+    color: #1f2937;
+
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.header {
+
+    min-height: 115px;
+
+    padding: 20px 30px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            100deg,
+            #5b5ce2 0%,
+            #6543e8 40%,
+            #238de7 75%,
+            #18b7e5 100%
+        );
+
+    box-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.15);
+
+}
+
+
+.header-content {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+}
+
+
+.brand-icon {
+
+    font-size: 48px;
+
+    width: 65px;
+
+    text-align: center;
+
+}
+
+
+.brand-text h1 {
+
+    margin: 0;
+
+    font-size: 30px;
+
+    font-weight: 700;
+
+}
+
+
+.brand-text p {
+
+    margin: 6px 0 0;
+
+    font-size: 16px;
+
+    opacity: 0.9;
+
+}
+
+
+.header-logo {
+
+    width: 58px;
+
+    height: 58px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: white;
+
+    color: #6345e8;
+
+    font-size: 29px;
+
+    box-shadow:
+        0 4px 10px rgba(0, 0, 0, 0.15);
+
+}
+
+
+/* =====================================================
+   MAIN CONTAINER
+===================================================== */
+
+.container {
+
+    width: 94%;
+
+    max-width: 1200px;
+
+    margin: 28px auto 50px;
+
+}
+
+
+/* =====================================================
+   COMMON CARD
+===================================================== */
+
+.card {
+
+    background: white;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.08);
+
+}
+
+
+/* =====================================================
+   PRODUCT CARD
+===================================================== */
+
+.product-card {
+
+    padding: 28px;
+
+    margin-bottom: 28px;
+
+}
+
+
+.section-title {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+}
+
+
+.title-icon {
+
+    font-size: 25px;
+
+}
+
+
+.section-title h2 {
+
+    margin: 0;
+
+    color: #5b3bd5;
+
+    font-size: 23px;
+
+}
+
+
+/* =====================================================
+   FORM
+===================================================== */
+
+.form-row {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 25px;
+
+    margin-top: 25px;
+
+}
+
+
+.form-group label {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    color: #111827;
+
+}
+
+
+.input-box {
+
+    display: flex;
+
+    align-items: center;
+
+    height: 52px;
+
+    border: 2px solid #e1e5ed;
+
+    border-radius: 10px;
+
+    background: #ffffff;
+
+    transition: all 0.2s ease;
+
+}
+
+
+.input-box:hover {
+
+    border-color: #c8cce0;
+
+}
+
+
+.input-box:focus-within {
+
+    border-color: #6544e8;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(101, 68, 232, 0.12);
+
+}
+
+
+.input-icon {
+
+    padding-left: 15px;
+
+    font-size: 19px;
+
+    color: #6645e7;
+
+}
+
+
+.input-box input {
+
+    width: 100%;
+
+    height: 100%;
+
+    padding: 0 14px;
+
+    border: none;
+
+    outline: none;
+
+    background: transparent;
+
+    font-size: 15px;
+
+    color: #1f2937;
+
+}
+
+
+.input-box input::placeholder {
+
+    color: #9ca3af;
+
+}
+
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
+.button-container {
+
+    display: flex;
+
+    gap: 15px;
+
+    margin-top: 28px;
+
+}
+
+
+.btn {
+
+    border: none;
+
+    border-radius: 9px;
+
+    min-height: 48px;
+
+    padding: 0 28px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    color: white;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s,
+        box-shadow 0.2s;
+
+}
+
+
+.btn:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 6px 15px rgba(0, 0, 0, 0.15);
+
+}
+
+
+.save-button {
+
+    background:
+        linear-gradient(
+            90deg,
+            #6544e8,
+            #d222a6
+        );
+
+}
+
+
+.show-button {
+
+    background:
+        linear-gradient(
+            90deg,
+            #198de8,
+            #10b9dc
+        );
+
+}
+
+
+.cancel-button {
+
+    background:
+        linear-gradient(
+            90deg,
+            #6b7280,
+            #4b5563
+        );
+
+}
+
+
+/* =====================================================
+   STATISTICS GRID
+===================================================== */
+
+.statistics-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 22px;
+
+    margin-bottom: 28px;
+
+}
+
+
+.stat-card {
+
+    min-height: 130px;
+
+    padding: 22px;
+
+    border-radius: 14px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 17px;
+
+    border: 1px solid;
+
+}
+
+
+.stat-icon {
+
+    width: 58px;
+
+    min-width: 58px;
+
+    height: 58px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    color: white;
+
+    font-size: 24px;
+
+    font-weight: bold;
+
+}
+
+
+.stat-content p {
+
+    margin: 0;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+}
+
+
+.stat-content h3 {
+
+    margin: 7px 0;
+
+    font-size: 23px;
+
+}
+
+
+.stat-content span {
+
+    color: #6b7280;
+
+    font-size: 13px;
+
+}
+
+
+/* Purple */
+
+.purple-card {
+
+    background: #fcf5ff;
+
+    border-color: #e7d1ff;
+
+}
+
+
+.purple-icon {
+
+    background:
+        linear-gradient(
+            135deg,
+            #8b4de8,
+            #6232c6
+        );
+
+}
+
+
+.purple-card h3 {
+
+    color: #5931c8;
+
+}
+
+
+/* Green */
+
+.green-card {
+
+    background: #f1fff6;
+
+    border-color: #c8eed6;
+
+}
+
+
+.green-icon {
+
+    background:
+        linear-gradient(
+            135deg,
+            #2fa96b,
+            #148c45
+        );
+
+}
+
+
+.green-card h3 {
+
+    color: #158348;
+
+}
+
+
+/* Orange */
+
+.orange-card {
+
+    background: #fff9ed;
+
+    border-color: #ffe0a0;
+
+}
+
+
+.orange-icon {
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffad00,
+            #ed8c00
+        );
+
+}
+
+
+.orange-card h3 {
+
+    color: #c15c00;
+
+}
+
+
+/* Blue */
+
+.blue-card {
+
+    background: #f1f8ff;
+
+    border-color: #cbe5ff;
+
+}
+
+
+.blue-icon {
+
+    background:
+        linear-gradient(
+            135deg,
+            #2a82e8,
+            #155cc5
+        );
+
+}
+
+
+.blue-card h3 {
+
+    color: #1553a8;
+
+}
+
+
+/* =====================================================
+   PRODUCT LIST
+===================================================== */
+
+.product-list-card {
+
+    padding: 24px;
+
+}
+
+
+.table-title-container {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 20px;
+
+}
+
+
+.table-title {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+}
+
+
+.list-icon {
+
+    color: #6544e8;
+
+    font-size: 27px;
+
+}
+
+
+.table-title h2 {
+
+    margin: 0;
+
+    color: #5b3bd5;
+
+    font-size: 22px;
+
+}
+
+
+.product-count {
+
+    padding: 9px 17px;
+
+    border-radius: 20px;
+
+    background: #fce8f5;
+
+    color: #c52786;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+}
+
+
+/* =====================================================
+   TABLE
+===================================================== */
+
+.table-wrapper {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+}
+
+
+table {
+
+    width: 100%;
+
+    min-width: 850px;
+
+    border-collapse: collapse;
+
+}
+
+
+thead {
+
+    color: white;
+
+    background:
+        linear-gradient(
+            90deg,
+            #6844e7,
+            #315fe8
+        );
+
+}
+
+
+th {
+
+    padding: 14px;
+
+    text-align: left;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+}
+
+
+th:first-child {
+
+    border-radius: 8px 0 0 8px;
+
+}
+
+
+th:last-child {
+
+    border-radius: 0 8px 8px 0;
+
+}
+
+
+td {
+
+    padding: 13px;
+
+    border-bottom:
+        1px solid #e5e7eb;
+
+    font-size: 14px;
+
+}
+
+
+tbody tr {
+
+    transition: background 0.15s;
+
+}
+
+
+tbody tr:hover {
+
+    background: #fafaff;
+
+}
+
+
+/* =====================================================
+   PRODUCT ID
+===================================================== */
+
+.id-badge {
+
+    display: inline-block;
+
+    max-width: 200px;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+
+    padding: 7px 10px;
+
+    border-radius: 8px;
+
+    background: #eef1ff;
+
+    color: #3655bd;
+
+    font-size: 12px;
+
+}
+
+
+/* =====================================================
+   CATEGORY
+===================================================== */
+
+.category-badge {
+
+    display: inline-block;
+
+    padding: 7px 13px;
+
+    border-radius: 10px;
+
+    background: #f1e8ff;
+
+    color: #6932c7;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+}
+
+
+/* Different category colours */
+
+.category-ring {
+
+    background: #f1e8ff;
+
+    color: #7139ce;
+
+}
+
+
+.category-earrings {
+
+    background: #e4f9e8;
+
+    color: #168443;
+
+}
+
+
+.category-necklace {
+
+    background: #e8f0ff;
+
+    color: #2858c4;
+
+}
+
+
+.category-bangle {
+
+    background: #fff0df;
+
+    color: #d46b00;
+
+}
+
+
+/* =====================================================
+   PRICE
+===================================================== */
+
+.price {
+
+    color: #13894c;
+
+    font-weight: 700;
+
+}
+
+
+/* =====================================================
+   ACTIONS
+===================================================== */
+
+.action-btn {
+
+    width: 38px;
+
+    height: 38px;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    font-size: 16px;
+
+    margin-right: 5px;
+
+    transition: 0.2s;
+
+}
+
+
+.action-btn:hover {
+
+    transform: translateY(-2px);
+
+}
+
+
+.edit-btn {
+
+    background: #fff7df;
+
+    color: #e99a00;
+
+    border:
+        1px solid #f3bd42;
+
+}
+
+
+.delete-btn {
+
+    background: #ff3547;
+
+    color: white;
+
+    border: none;
+
+}
+
+
+.edit-btn:hover {
+
+    background: #ffedbb;
+
+}
+
+
+.delete-btn:hover {
+
+    background: #e51e32;
+
+}
+
+
+/* =====================================================
+   EMPTY TABLE
+===================================================== */
+
+.empty-row {
+
+    text-align: center;
+
+    padding: 45px !important;
+
+    color: #9ca3af;
+
+}
+
+
+/* =====================================================
+   CATEGORY DROPDOWN
+===================================================== */
+
+.select-box {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    height: 52px;
+
+    box-sizing: border-box;
+}
+
+
+/* Category icon */
+
+.select-box .input-icon {
+    flex-shrink: 0;
+
+    padding-left: 15px;
+
+    font-size: 19px;
+
+    color: #6645e7;
+}
+
+
+/* Select */
+
+.select-box select {
+
+    flex: 1;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 0 45px 0 14px;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    font-size: 15px;
+
+    font-weight: 500;
+
+    color: #1f2937;
+
+    cursor: pointer;
+
+    /* Remove native browser styling */
+
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+}
+
+
+/* Placeholder */
+
+.select-box select:invalid {
+
+    color: #9ca3af;
+
+}
+
+
+/* Selected value */
+
+.select-box select:valid {
+
+    color: #1f2937;
+
+}
+
+
+/* Dropdown options */
+
+.select-box select option {
+
+    padding: 12px;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    font-size: 15px;
+
+    color: #1f2937;
+
+    background: #ffffff;
+}
+
+
+/* Custom dropdown arrow */
+
+.dropdown-arrow {
+
+    position: absolute;
+
+    right: 18px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    font-size: 22px;
+
+    font-weight: 600;
+
+    color: #6544e8;
+
+    pointer-events: none;
+
+}
+
+/* =====================================================
+   RESPONSIVE - TABLET
+===================================================== */
+
+@media(max-width: 1000px) {
+
+    .statistics-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+
+    .form-row {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+}
+
+
+/* =====================================================
+   RESPONSIVE - MOBILE
+===================================================== */
+
+@media(max-width: 650px) {
+
+    .header {
+
+        padding: 18px;
+
+    }
+
+
+    .brand-icon {
+
+        font-size: 38px;
+
+        width: auto;
+
+    }
+
+
+    .brand-text h1 {
+
+        font-size: 21px;
+
+    }
+
+
+    .brand-text p {
+
+        font-size: 13px;
+
+    }
+
+
+    .header-logo {
+
+        display: none;
+
+    }
+
+
+    .container {
+
+        width: 94%;
+
+        margin-top: 18px;
+
+    }
+
+
+    .product-card {
+
+        padding: 20px;
+
+    }
+
+
+    .form-row {
+
+        grid-template-columns: 1fr;
+
+        gap: 17px;
+
+    }
+
+
+    .button-container {
+
+        flex-direction: column;
+
+    }
+
+
+    .btn {
+
+        width: 100%;
+
+    }
+
+
+    .statistics-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .table-title-container {
+
+        align-items: flex-start;
+
+        gap: 10px;
+
+    }
+
+
+    .product-count {
+
+        font-size: 11px;
+
+    }
+
+}
+
+/* =====================================================
+   DISABLED DROPDOWNS
+===================================================== */
+
+.select-box select:disabled {
+    color: #9ca3af;
+    cursor: not-allowed;
+}
+
+.select-box:has(select:disabled) {
+    background: #f7f8fc;
+}

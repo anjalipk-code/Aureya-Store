@@ -1,0 +1,128 @@
+<section class="card product-card">
+  <div class="section-title">
+    <span class="title-icon">👜</span>
+    <h2>Add New Product</h2>
+  </div>
+
+  <form [formGroup]="productForm">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="name">Product Name</label>
+        <div class="input-box">
+          <span class="input-icon">✂</span>
+          <input
+            type="text"
+            id="name"
+            formControlName="name"
+            placeholder="Enter product name">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="category">Category</label>
+        <div class="input-box select-box">
+          <span class="input-icon">🏷️</span>
+          <select id="category" formControlName="category">
+            <option value="" disabled selected>Select Category</option>
+            <option value="Ring">Ring</option>
+            <option value="Earrings">Earrings</option>
+            <option value="Necklace">Necklace</option>
+            <option value="Chains">Chains</option>
+            <option value="Bangles">Bangles</option>
+            <option value="Anklets">Anklets</option>
+            <option value="Braclets">Braclets</option>
+          </select>
+          <span class="dropdown-arrow">⌄</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="price">Price (₹)</label>
+        <div class="input-box">
+          <span class="input-icon">₹</span>
+          <input
+            type="number"
+            id="price"
+            formControlName="price"
+            placeholder="Enter price"
+            min="0">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="status">Status</label>
+        <div class="input-box select-box">
+          <span class="input-icon">📦</span>
+          <select id="status" formControlName="status">
+            <option value="sold">Sold</option>
+            <option value="hold">Hold</option>
+            <option value="not sold">Not Sold</option>
+          </select>
+          <span class="dropdown-arrow">⌄</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="payment">Payment</label>
+        <div class="input-box select-box">
+          <span class="input-icon">💳</span>
+          <select
+            id="payment"
+            formControlName="payment">
+            <option value="" disabled selected>Select Payment</option>
+            <option value="gpay">GPay</option>
+            <option value="cash">Cash</option>
+          </select>
+          <span class="dropdown-arrow">⌄</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="image">Product Image</label>
+        <div class="input-box image-upload-box">
+          <span class="input-icon">🖼️</span>
+          <input
+            type="file"
+            id="image"
+            accept="image/*"
+            (change)="onImageSelected($event)">
+          <span class="file-name">{{ imageFileName() || 'Choose image' }}</span>
+        </div>
+
+        @if (imagePreview()) {
+          <div class="image-preview">
+            <img [src]="imagePreview()" alt="Product preview">
+            <button
+              type="button"
+              class="remove-image-btn"
+              title="Remove image"
+              (click)="removeImage()">
+              ✖
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="button-container">
+      <button type="button" class="btn save-button" (click)="save()">
+        💾
+        <span>{{ editingProductId() ? 'Update Product' : 'Save Product' }}</span>
+      </button>
+
+      <button type="button" class="btn show-button" (click)="showProducts()">
+        👁
+        <span>Show Products</span>
+      </button>
+
+      <button
+        type="button"
+        class="btn cancel-button"
+        (click)="cancel()"
+        [style.display]="editingProductId() ? 'flex' : 'none'">
+        ✖
+        <span>Cancel</span>
+      </button>
+    </div>
+  </form>
+</section>

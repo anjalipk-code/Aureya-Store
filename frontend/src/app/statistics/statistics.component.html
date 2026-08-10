@@ -1,0 +1,28 @@
+<section class="statistics-grid">
+  <div class="stat-card purple-card">
+    <div class="stat-icon purple-icon">📦</div>
+    <div class="stat-content">
+      <p>Total Products</p>
+      <h3>{{ productService.totalProducts() }}</h3>
+      <span>All products</span>
+    </div>
+  </div>
+
+  <div class="stat-card green-card">
+    <div class="stat-icon green-icon">🏷</div>
+    <div class="stat-content">
+      <p>Categories</p>
+      <h3>{{ productService.totalCategories() }}</h3>
+      <span>Unique categories</span>
+    </div>
+  </div>
+
+  <div class="stat-card orange-card">
+    <div class="stat-icon orange-icon">₹</div>
+    <div class="stat-content">
+      <p>Total Value</p>
+      <h3>{{ productService.formatCurrency(productService.totalValue()) }}</h3>
+      <span>Inventory value</span>
+    </div>
+  </div>
+</section>

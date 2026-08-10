@@ -1,0 +1,160 @@
+<section class="card product-list-card">
+  <div class="table-title-container">
+    <div class="table-title">
+      <span class="list-icon">☷</span>
+      <h2>Product List</h2>
+    </div>
+
+    <div class="product-count">
+      {{ productService.filteredProducts().length }} Products Found
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <div class="filter-group">
+      <label for="filterCategory">Category</label>
+      <div class="input-box select-box">
+        <span class="input-icon">🏷️</span>
+        <select
+          id="filterCategory"
+          [value]="productService.categoryFilter()"
+          (change)="productService.setFilter('category', $any($event.target).value)">
+          <option value="">All Categories</option>
+          @for (category of productService.availableCategories(); track category) {
+            <option [value]="category">{{ category }}</option>
+          }
+        </select>
+        <span class="dropdown-arrow">⌄</span>
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <label for="filterStatus">Status</label>
+      <div class="input-box select-box">
+        <span class="input-icon">📦</span>
+        <select
+          id="filterStatus"
+          [value]="productService.statusFilter()"
+          (change)="productService.setFilter('status', $any($event.target).value)">
+          <option value="">All Statuses</option>
+          <option value="sold">Sold</option>
+          <option value="hold">Hold</option>
+          <option value="not sold">Not Sold</option>
+        </select>
+        <span class="dropdown-arrow">⌄</span>
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <label for="filterPayment">Payment</label>
+      <div class="input-box select-box">
+        <span class="input-icon">💳</span>
+        <select
+          id="filterPayment"
+          [value]="productService.paymentFilter()"
+          (change)="productService.setFilter('payment', $any($event.target).value)">
+          <option value="">All Payments</option>
+          <option value="gpay">GPay</option>
+          <option value="cash">Cash</option>
+        </select>
+        <span class="dropdown-arrow">⌄</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Image</th>
+          <th>Name</th>
+          <th>Category</th>
+          <th>Price (₹)</th>
+          <th>Status</th>
+          <th>Payment</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (product of productService.filteredProducts(); track product.id) {
+          <tr>
+            <td>
+              @if (product.image) {
+                <img
+                  class="product-image"
+                  [src]="product.image"
+                  alt="{{ product.name }}">
+              } @else {
+                <span class="image-placeholder">💎</span>
+              }
+            </td>
+
+            <td>
+              <strong>{{ product.name || '—' }}</strong>
+            </td>
+
+            <td>
+              <span
+                class="category-badge"
+                [class]="productService.getCategoryClass(product.category)">
+                {{ product.category || '—' }}
+              </span>
+            </td>
+
+            <td>
+              <span class="price">{{ productService.formatCurrency(product.price) }}</span>
+            </td>
+
+            <td>
+              <select
+                class="inline-select"
+                [value]="product.status || 'not sold'"
+                (change)="updateStatus(product, $event)">
+                <option value="sold">Sold</option>
+                <option value="hold">Hold</option>
+                <option value="not sold">Not Sold</option>
+              </select>
+            </td>
+
+            <td>
+              <select
+                class="inline-select"
+                [value]="product.payment || ''"
+                [disabled]="product.status !== 'sold'"
+                (change)="updatePayment(product, $event)">
+                <option value="">Select</option>
+                <option value="gpay">GPay</option>
+                <option value="cash">Cash</option>
+              </select>
+            </td>
+
+            <td>
+              <button
+                class="action-btn edit-btn"
+                title="Edit product"
+                (click)="edit(product)">
+                ✏️
+              </button>
+
+              <button
+                class="action-btn delete-btn"
+                title="Delete product"
+                (click)="remove(product)">
+                🗑️
+              </button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="7" class="empty-row">
+              💎
+              <br><br>
+              No products found.
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
